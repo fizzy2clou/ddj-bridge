@@ -490,19 +490,29 @@ final class BridgeModel: ObservableObject {
 
     func launch() {
         guard !connected else { return }
-        guard FileManager.default.isExecutableFile(atPath: pythonPath) else {
+        // Distribution builds contain a frozen Python worker with its interpreter,
+        // hidapi and python-rtmidi packaged together. Prefer it unconditionally so
+        // that an obsolete Python path saved on the development Mac cannot interfere.
+        let bundledWorker = Bundle.main.resourceURL?.appendingPathComponent("BundledWorker/ddj-bridge-worker")
+        let hasBundledWorker = bundledWorker.map { FileManager.default.isExecutableFile(atPath: $0.path) } ?? false
+        if !hasBundledWorker && !FileManager.default.isExecutableFile(atPath: pythonPath) {
             status = "Python environment missing"
-            append("ERROR: Python not found: \(pythonPath)")
-            return
-        }
-        guard let script = Bundle.main.path(forResource: "ddj_bridge_worker", ofType: "py") else {
-            status = "Worker missing"
-            append("ERROR: Embedded worker not found")
+            append("ERROR: Bundled worker unavailable and Python not found: \(pythonPath)")
             return
         }
         let proc = Process()
-        proc.executableURL = URL(fileURLWithPath: pythonPath)
-        proc.arguments = ["-u", script, "--interval-ms", "16"]
+        if hasBundledWorker {
+            proc.executableURL = bundledWorker
+            proc.arguments = ["--interval-ms", "16"]
+        } else {
+            guard let script = Bundle.main.path(forResource: "ddj_bridge_worker", ofType: "py") else {
+                status = "Worker missing"
+                append("ERROR: Embedded worker not found")
+                return
+            }
+            proc.executableURL = URL(fileURLWithPath: pythonPath)
+            proc.arguments = ["-u", script, "--interval-ms", "16"]
+        }
         let inPipe = Pipe(), outPipe = Pipe()
         proc.standardInput = inPipe
         proc.standardOutput = outPipe
@@ -669,10 +679,10 @@ struct ContentView: View {
             }
             Divider()
             VStack(alignment:.leading,spacing:6) {
-                Text("Python environment").font(.headline)
+                Text("Python environment (source builds only)").font(.headline)
                 TextField("Path to Python 3 with hidapi + python-rtmidi",text:$model.pythonPath)
                     .textFieldStyle(.roundedBorder)
-                Text("Defaults to your existing ddj_mac_operational_probe virtual environment.")
+                Text("Release builds use the bundled worker automatically; this path is ignored. Source builds use a Python environment.")
                     .font(.caption).foregroundColor(.secondary)
             }
             HStack(spacing:12) {

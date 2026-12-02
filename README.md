@@ -13,6 +13,19 @@ Unofficial macOS menu-bar utility for the Pioneer DJ DDJ-1000SRT and Algoriddim 
 - Eight pad-mode confirmations per deck; djay retains pad-color control.
 - Automatic controller start on app launch, menu-bar controls and no Dock icon.
 
+## Easy installation (Apple Silicon macOS)
+
+For end users, download the **`DDJ_Bridge_v1.1.2_Distribution.zip` release asset**
+from [GitHub Releases](https://github.com/fizzy2clou/ddj-bridge/releases).
+When a release has been published, extract that ZIP and run `INSTALL.command`;
+it installs a ready-built menu-bar app into `~/Applications` and launches it.
+The app includes the Python worker and its HID/MIDI dependencies, so you do not
+need Homebrew, Python, pip, a virtual environment, or Swift developer tools.
+Configure djay Pro 6 OSC to `127.0.0.1:10000` and grant Accessibility permission.
+
+**Release status (2026-12-02):** the project owner successfully compiled and installed the bundled application on the development Mac and reports that it works. The GitHub-hosted distribution and a clean-Mac installation remain to be verified. The packaged app is ad-hoc signed and not notarized; use macOS Privacy & Security
+for any app-specific Open Anyway prompt. See [distribution guide](docs/DISTRIBUTION.md).
+
 ## Install from source
 
 Requirements: macOS with Swift compiler (Xcode Command Line Tools), Python 3 with `hidapi` and `python-rtmidi`, djay Pro 6 with OSC output, and a USB-connected DDJ-1000SRT. Minimum OS/Python versions have not been established. Quit other Bridge instances first.
@@ -34,6 +47,7 @@ In djay's OSC settings, enable output to **127.0.0.1**, UDP port **10000**. See 
 
 ## Documentation
 
+- [Self-contained installer and release workflow](docs/DISTRIBUTION.md)
 - [Architecture and telemetry](docs/ARCHITECTURE.md)
 - [Controller protocol notes](docs/PROTOCOL.md)
 - [Testing and troubleshooting](docs/TESTING.md)

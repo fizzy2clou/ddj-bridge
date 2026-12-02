@@ -25,7 +25,7 @@ The project owner reported all v1.1.2 checklist items working. Automated tests w
 
 | Symptom | Check |
 |---|---|
-| Python environment missing | Set absolute interpreter path in Settings; install requirements in that environment. |
+| Python environment missing | Source builds: set a compatible Python path. Release builds use a bundled executable; verify `Contents/Resources/BundledWorker` exists. |
 | OSC waiting/stale or frozen angle | Enable djay OSC output to loopback:10000; close other listeners and restart controller. |
 | Pitch/SYNC missing | Grant Accessibility permission; ensure djay is running and decks are visible. |
 | No controller display | Check USB, correct MIDI ports, HID access, initialization logs and keepalive. |

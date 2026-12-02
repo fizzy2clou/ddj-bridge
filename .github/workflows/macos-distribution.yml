@@ -1,0 +1,88 @@
+name: Build macOS distribution
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional GitHub release tag, e.g. v1.1.2 (blank = workflow artifact only)'
+        required: false
+        type: string
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Apple Silicon self-contained app
+    runs-on: macos-15-arm64
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install build Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: arm64
+
+      - name: Install Python packaging tools and bridge dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller==6.16.0 -r requirements.txt
+
+      - name: Freeze Python worker (includes Python runtime and dependencies)
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir \
+            --name ddj-bridge-worker \
+            --paths Resources \
+            --hidden-import osc_needle \
+            --collect-all hid \
+            --collect-all rtmidi \
+            --distpath build \
+            --workpath build/pyinstaller-work \
+            Resources/ddj_bridge_worker.py
+          mkdir -p build/frozen-worker
+          ditto build/ddj-bridge-worker build/frozen-worker
+          test -x build/frozen-worker/ddj-bridge-worker
+          build/frozen-worker/ddj-bridge-worker --self-test
+
+      - name: Compile Swift app and embed frozen worker
+        run: |
+          ./build-app.sh
+          test -x 'dist/DDJ Bridge OSC.app/Contents/Resources/BundledWorker/ddj-bridge-worker'
+          test -f 'dist/DDJ Bridge OSC.app/Contents/Resources/BundledWorker/_internal/libpython3.11.dylib' || \
+            find 'dist/DDJ Bridge OSC.app/Contents/Resources/BundledWorker/_internal' -iname '*python*' -print
+
+      - name: Ad-hoc sign app bundle
+        run: |
+          codesign --force --deep --sign - 'dist/DDJ Bridge OSC.app'
+          codesign --verify --deep --strict 'dist/DDJ Bridge OSC.app'
+
+      - name: Create easy-install distribution
+        run: |
+          mkdir -p 'build/DDJ Bridge OSC v1.1.2'
+          ditto 'dist/DDJ Bridge OSC.app' 'build/DDJ Bridge OSC v1.1.2/DDJ Bridge OSC.app'
+          cp distribution/INSTALL.command distribution/README-FIRST.txt 'build/DDJ Bridge OSC v1.1.2/'
+          chmod +x 'build/DDJ Bridge OSC v1.1.2/INSTALL.command'
+          ditto -c -k --sequesterRsrc --keepParent 'build/DDJ Bridge OSC v1.1.2' 'build/DDJ_Bridge_v1.1.2_Distribution.zip'
+          unzip -tq 'build/DDJ_Bridge_v1.1.2_Distribution.zip'
+
+      - name: Upload downloadable distribution
+        uses: actions/upload-artifact@v4
+        with:
+          name: DDJ_Bridge_v1.1.2_Distribution
+          path: build/DDJ_Bridge_v1.1.2_Distribution.zip
+          if-no-files-found: error
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
+          name: DDJ Bridge OSC v1.1.2
+          prerelease: false
+          generate_release_notes: true
+          files: build/DDJ_Bridge_v1.1.2_Distribution.zip
