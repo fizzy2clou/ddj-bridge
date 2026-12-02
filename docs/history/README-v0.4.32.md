@@ -1,0 +1,3 @@
+# v0.4.32 — Automatic Layout
+
+Experimental dual-deck release based on v0.4.31. Detects layout from djay AX menu bar during discovery, clears cached references on layout change, and rediscover controls. Four-deck layout mirrors the magnitude of the selected time using elapsed=0 and duration=selected time; hardware rendering requires verification. Signed time is used for playback reconciliation. HID remains decks 1 and 2 only. Layout changes are checked on periodic discovery (5 seconds plus traversal). Python worker unchanged. Swift parse, Python compilation and shell syntax checked on Linux; macOS compilation and hardware tests pending.

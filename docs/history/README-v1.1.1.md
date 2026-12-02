@@ -1,0 +1,6 @@
+# DDJ Bridge v1.1.1 — OSC Integration
+Based on hardware-tested v1.1.0. Quit the previous application first. Same OSC application bundle identifier and settings; stable v1.0 remains separate. Configure djay Pro 6 OSC to 127.0.0.1:10000. Build with ./build-app.sh and open dist/DDJ Bridge OSC.app. Use existing external Python environment.
+
+All four decks: CUE and hotcue press reset both legacy and OSC angle; temporary cue release resets unless PLAY takeover or previously playing hotcue. AX title changes also reset OSC, deduplicated against identical OSC titles. Reset drains pending UDP and reanchors for 100 ms to suppress seek displacement. This may omit a small amount of initial motion. Normal rotation algorithm unchanged. OSC BPM, duration, position and playing state used when available; AX display fallback retained. Four-deck elapsed/remaining selection still uses AX sign; lower field remains blank. Pitch, SYNC, MIDI pad mode and keepalive unchanged. OSC playing reconciliation retains MIDI guard and cue/touch precedence. OSC metadata ordering and actual hardware behavior need testing. No macOS build performed here. Original icon retained.
+
+Tests: python3 test_osc.py and python3 test_integration.py (mock hardware).

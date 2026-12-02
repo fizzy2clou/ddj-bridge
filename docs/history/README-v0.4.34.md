@@ -1,0 +1,2 @@
+# v0.4.34 — Time Layout
+Based on v0.4.33. Two-deck timing unchanged. Four-deck mode mirrors the absolute AX time in the upper field and sends FF FF FF FF in the second field. The controller blanked the lower display with positive upper time in hardware tests; behavior at exactly zero remains unverified. Four-deck mirror overrides estimated played-time mode. AX discovery and transport unchanged. HID decks 1 and 2 only.

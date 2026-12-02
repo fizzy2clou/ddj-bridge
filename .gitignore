@@ -1,0 +1,8 @@
+.venv/
+dist/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.pcapng
+*.mmon
+*.tsv

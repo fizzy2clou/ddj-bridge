@@ -1,0 +1,1 @@
+Deck 2 AX playback correction: stable Active + advancing elapsed time starts rotation; two blink transitions at compatible cadence stop it. MIDI retains priority, with 1.25 s guard after transport/jog activity and track reset. Missing AX samples reset evidence. SYNC unchanged. Hardware validation pending.
