@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.1.2 — Self-contained distribution packaging
-Release workflow for Apple Silicon: frozen worker inside app, automatic installation through `INSTALL.command`; no controller logic changes. Owner confirmed local bundled build and installation succeeded and reports the app working (2026-12-02). GitHub release artifact and clean-Mac installation remain pending.
+Release workflow for Apple Silicon: frozen worker inside app, automatic installation through `INSTALL.command`; no controller logic changes. Owner confirmed local bundled build and installation succeeded and reports the app working (2026-12-02). Published v1.1.2 distribution ZIP manually from the locally built app after the hosted workflow did not complete. Downloaded-archive and clean-Mac installation verification remain pending.
 
 ## 1.1.2 — OSC Stability
 Independent display and angle caches; two-second display fallback grace period; negative OSC position support and zero-boundary MIDI fallback. Owner confirmed hardware checklist passed.
