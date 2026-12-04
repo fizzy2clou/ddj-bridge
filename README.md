@@ -4,6 +4,12 @@ Unofficial macOS menu-bar utility for the Pioneer DJ DDJ-1000SRT and Algoriddim 
 
 **Current version: 1.1.2 — hardware validated by the project owner.** Other hardware, OS versions and djay versions have not been independently validated.
 
+## Download
+
+**[Download DDJ Bridge OSC v1.1.2 for Apple Silicon macOS](https://github.com/fizzy2clou/ddj-bridge/releases/download/v1.1.2/DDJ_Bridge_v1.1.2_Distribution.zip)**
+
+[Release notes](https://github.com/fizzy2clou/ddj-bridge/releases/tag/v1.1.2)
+
 ## Features
 
 - Four independent vinyl indicators driven by actual playhead displacement, including scratching and backspins.
@@ -15,18 +21,18 @@ Unofficial macOS menu-bar utility for the Pioneer DJ DDJ-1000SRT and Algoriddim 
 
 ## Easy installation (Apple Silicon macOS)
 
-For end users, download the **`DDJ_Bridge_v1.1.2_Distribution.zip` release asset**
-from [GitHub Releases](https://github.com/fizzy2clou/ddj-bridge/releases).
-When a release has been published, extract that ZIP and run `INSTALL.command`;
-it installs a ready-built menu-bar app into `~/Applications` and launches it.
-The app includes the Python worker and its HID/MIDI dependencies, so you do not
-need Homebrew, Python, pip, a virtual environment, or Swift developer tools.
-Configure djay Pro 6 OSC to `127.0.0.1:10000` and grant Accessibility permission.
+1. Download the [distribution ZIP](https://github.com/fizzy2clou/ddj-bridge/releases/download/v1.1.2/DDJ_Bridge_v1.1.2_Distribution.zip), not the source code ZIP.
+2. Extract the entire archive and quit any running DDJ Bridge instance.
+3. Open `INSTALL.command` to install and launch the app in `~/Applications`.
+4. Grant Accessibility permission in System Settings > Privacy & Security > Accessibility.
+5. Enable djay Pro 6 OSC output to `127.0.0.1`, UDP port `10000`.
+6. Connect the DDJ-1000SRT. The headphones menu-bar utility starts the controller automatically.
 
-**Release status (2026-12-02):** the project owner successfully compiled and installed the bundled application on the development Mac and reports that it works. The GitHub-hosted distribution and a clean-Mac installation remain to be verified. The packaged app is ad-hoc signed and not notarized; use macOS Privacy & Security
-for any app-specific Open Anyway prompt. See [distribution guide](docs/DISTRIBUTION.md).
+No Homebrew, separate Python installation, pip, virtual environment or Swift developer tools are required. Apple Silicon only.
 
-## Install from source
+The published release was packaged locally from the owner's working bundled app. The app is ad-hoc signed, not notarized; use app-specific Open Anyway approval in Privacy & Security if needed. Downloaded-archive and clean-Mac installation testing remain pending. See [distribution guide](docs/DISTRIBUTION.md).
+
+## Install from source (developers only)
 
 Requirements: macOS with Swift compiler (Xcode Command Line Tools), Python 3 with `hidapi` and `python-rtmidi`, djay Pro 6 with OSC output, and a USB-connected DDJ-1000SRT. Minimum OS/Python versions have not been established. Quit other Bridge instances first.
 
